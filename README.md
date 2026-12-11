@@ -21,6 +21,22 @@ A benchmark that measures how much a governed context layer (dbt docs, a MetricF
 
 <img src="https://raw.githubusercontent.com/JacobWillson13/agent-ready-analytics/main/docs/screenshots/langsmith-dashboard-accuracy.png" alt="LangSmith dashboard showing data agent accuracy by model and context level" width="100%">
 
+### [What Moves RAG Quality: A 674-Run Evaluation of Deployable Knowledge](https://github.com/JacobWillson13/deployable-knowledge-eval)
+
+**Python · TypeScript · Vertex AI (Gemini) · Gemma 4 · llama.cpp · SQLite FTS5 · Bootstrap statistics**
+
+An evaluation of Deployable Knowledge, an open-source document question-answering app, comparing local and Vertex AI models in single-search and agent modes on 33 adversarial questions over about 520 research papers. How the app searched mattered more than which model answered.
+
+- Ran **674 graded answers across 16 setups**, validated the LLM judge against 48 blinded hand grades (Pearson r 0.98), and reports paired bootstrap intervals throughout.
+- Showed the app's shipped **cross-encoder reranker cut Gemini Hit@5 by 11.7 points**; rank fusion restored it at 6.7x the speed and improved single-search answers by 5.1 points.
+- Traced **12,612 agent tool calls**: the best agents retrieved all the gold evidence and made parallel calls in 96% of turns, while small local models stopped after one search.
+- Found a prompt-caching bug behind **63% of agent cost**, and fixed 10 of the 20 defects found in a per-commit-tested series of 13 patches.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JacobWillson13/deployable-knowledge-eval/main/docs/figures/cost_vs_quality-dark.svg">
+  <img src="https://raw.githubusercontent.com/JacobWillson13/deployable-knowledge-eval/main/docs/figures/cost_vs_quality-light.svg" alt="Cost per question versus key-fact score for 14 RAG setups: Hydrogen in agent mode scores 97 to 99 percent at about 60 cents per question" width="100%">
+</picture>
+
 ### [Seats-to-Cash: SaaS Finance Data Stack](https://github.com/JacobWillson13/seats-to-cash)
 
 **dbt · Snowflake · DuckDB · Streamlit in Snowflake · Hightouch · Salesforce · LookML**
@@ -111,6 +127,8 @@ New York's inspection agency only learns a business closed when an inspector vis
 - **[Grateful Dead Lyric Analysis](https://github.com/JacobWillson13/grateful-dead-lyric-analysis)** — Tested whether the Grateful Dead's 50 most-played songs are lyrically simpler across 309 transcriptions, showing that type-token ratio is biased by song length and using MATTR, weighted log-odds, and NMF topic models to find that the real difference is subject matter.
 
 ### Applied AI and Information Systems
+
+- **[What Moves RAG Quality](https://github.com/JacobWillson13/deployable-knowledge-eval)**: Evaluated Deployable Knowledge across local and Vertex AI models in 674 graded runs, finding that search behavior mattered more than model choice: the app's shipped reranker cut Gemini Hit@5 by 11.7 points, and a prompt-caching bug drove 63% of agent cost.
 
 - **[Multi-Node LLM Inference on Two DGX Sparks](https://github.com/JacobWillson13/dgx-spark-cluster)** — Built and benchmarked a two-node vLLM cluster over a 196 Gb/s ConnectX-7 link, with a correctness gate on every throughput run and predictions recorded before each test, finding that one server split across both nodes reached 1.90x one node's throughput, tensor parallelism beat pipeline parallelism 2x, and FP8 cost 1.8 GSM8K points against 13.7 for NVFP4.
 
